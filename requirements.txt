@@ -1,0 +1,12 @@
+torch
+pandas
+PyYAML
+datasets
+trl
+transformers
+accelerate
+bitsandbytes
+peft
+unsloth_zoo
+google-genai
+ollama

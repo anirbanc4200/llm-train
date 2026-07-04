@@ -1,0 +1,49 @@
+Orthopedics & Musculoskeletal
+1. The Double Crush Dilemma
+A 42-year-old overhead athlete complains of vague, aching pain in the right anterior shoulder, accompanied by intermittent tingling in the thumb and index finger. Symptoms worsen with overhead activities and prolonged driving. Neer's and Hawkins-Kennedy tests are positive, but Spurling’s and Upper Limb Tension Test 1 (ULTT1) also heavily provoke the distal symptoms. Explain the pathophysiological mechanism of "double crush syndrome" in this context and outline a phased rehabilitation protocol that avoids exacerbating either the proximal (cervical/thoracic outlet) or distal (peripheral) entrapment while treating the shoulder impingement.
+
+2. Differentiating Claudication
+A 65-year-old male presents with bilateral calf and buttock pain that worsens with walking and is relieved by sitting. He has a history of type 2 diabetes, hypertension, and a previous L4-L5 microdiscectomy. How do you clinically differentiate between neurogenic claudication (due to lumbar spinal stenosis) and vascular claudication (due to peripheral arterial disease) during your physical exam, and what specific objective tests must be performed before safely initiating a cardiovascular walking program?
+
+3. The Hypermobile Spondylolisthesis
+A 16-year-old elite female gymnast presents with deep, extension-based low back pain that radiates into the bilateral posterior thighs. Imaging reveals a new Grade II isthmic spondylolisthesis at L5-S1. She is globally hypermobile (Beighton score 8/9). Critically evaluate the clinical decision-making process for conservative versus surgical management. If conservative management is chosen, design a highly specific dynamic stabilization program that goes beyond basic "core strengthening" to address neuromuscular control of the lumbo-pelvic rhythm during high-velocity terminal extension skills.
+
+4. CRPS vs. Standard Post-Op Stiffness
+A 50-year-old female is 6 weeks post-cast removal for a conservatively managed distal radius fracture. Her hand is swollen, erythematous, hypersensitive to light touch (allodynia), and she has severely limited active and passive ROM in the wrist and digits. Radiographs show patchy osteopenia. Given the strong suspicion of Complex Regional Pain Syndrome (CRPS) Type 1, describe a comprehensive neuro-rehabilitation approach—specifically detailing the progression of Graded Motor Imagery (GMI) and mirror therapy—and explain the neuroplastic rationale behind strictly avoiding aggressive passive stretching.
+
+Neurology & Vestibular
+5. The Complex Hemiplegic Shoulder
+A patient 6 months post-MCA ischemic stroke presents with severe right shoulder pain on their hemiplegic side. They exhibit a Brunnstrom Stage 3 motor recovery, marked spasticity in the pectoralis major and latissimus dorsi, and a 2-finger inferior glenohumeral subluxation. What is the differential diagnosis for this specific presentation of hemiplegic shoulder pain, and how do you sequence interventions to manage tone, protect the joint capsule, and improve active motor control without triggering a maladaptive central pain response?
+
+6. Parkinson's Disease and Freezing of Gait
+A 72-year-old male with idiopathic Parkinson’s disease (Hoehn and Yahr stage 3) experiences frequent "freezing of gait" (FOG), particularly when turning in tight spaces, passing through doorways, or attempting to talk while walking. This has led to two recent falls. Explain the basal ganglia circuitry breakdown involved in FOG. Design a treatment plan utilizing external cueing (auditory, visual, somatosensory) and dual-task training, and justify clinically why traditional static and dynamic balance exercises are insufficient for this patient.
+
+7. Vestibular Multi-Morbidity
+A 45-year-old male presents with chronic dizziness and neck stiffness 3 months following a rear-end motor vehicle collision. He reports a severe spinning sensation lasting 15 seconds when rolling over in bed to the right, but also a constant "floating" feeling when walking in visually busy environments like a grocery store. How do you differentiate, test for, and prioritize treatment between Benign Paroxysmal Positional Vertigo (BPPV), Cervicogenic Dizziness, and Persistent Postural-Perceptual Dizziness (PPPD) in this single patient?
+
+Cardiopulmonary & Critical Care
+8. Post-ICU Acquired Weakness (ICUAW) and Weaning
+A 60-year-old patient is in the ICU, recovering from severe ARDS secondary to pneumonia. They are currently on a tracheostomy, receiving pressure support ventilation, and exhibiting profound generalized weakness (MRC sum score of 30/60) indicative of ICU-acquired weakness. Detail a safe, early mobilization protocol, including the exact physiological criteria (vital sign thresholds) for initiating and terminating a therapy session. Explain how specific positioning and inspiratory muscle training (IMT) can directly facilitate weaning from the ventilator.
+
+9. Oncological Multi-System Complications
+A 55-year-old female is 8 weeks post-mastectomy and axillary lymph node dissection, currently undergoing radiation therapy. She presents with severe adhesive capsulitis of the ipsilateral shoulder, restricted chest wall expansion limiting vital capacity, and early-stage lymphedema in the forearm. How do you balance the biomechanical need for aggressive shoulder joint mobilization and chest wall stretching with the strict medical contraindications of radiation-induced tissue fragility and lymphedema exacerbation risk?
+
+Special Populations (Geriatrics, Peds, Pelvic Health, Amputee)
+10. Dementia, Arthroplasty, and Motor Learning
+An 82-year-old female with moderate Alzheimer's dementia and severe osteoporosis is 4 days post-op from a cemented hemiarthroplasty for a femoral neck fracture. She has a strict "weight-bearing as tolerated" restriction but frequently forgets this, attempting to impulsively pivot on the surgical leg, causing severe pain and agitation. What specific motor learning theories (e.g., errorless learning, implicit vs. explicit memory) and environmental adaptations should the physiotherapist employ to ensure safe mobility and prevent joint dislocation, given her severe cognitive deficits?
+
+11. Cerebral Palsy Growth Spurt Crisis
+A 10-year-old boy with spastic diplegic cerebral palsy (GMFCS Level II) is experiencing a rapid skeletal growth spurt. His hamstring and gastrocnemius tone have increased, leading to a new, severe "crouch gait" pattern and a sudden loss of ankle dorsiflexion. Discuss the long-term biomechanical consequences of crouch gait on the patellofemoral joint. Debate the timing, efficacy, and physiological mechanisms of utilizing serial casting versus focal botulinum toxin (Botox) injections combined with AFO (Ankle-Foot Orthosis) modification to manage this.
+
+12. The "Core Canister" in Postpartum CrossFit
+A 32-year-old female, 12 weeks postpartum (vaginal delivery, grade 2 episiotomy tear), presents with mechanical low back pain, a 3-finger width Diastasis Recti Abdominis (DRA), and symptoms of a grade 1 apical pelvic organ prolapse (feeling of "heaviness" after standing for 20 minutes). She is highly motivated to return to Olympic weightlifting. Explain the intra-abdominal pressure dynamics between the pelvic floor, transversus abdominis, and diaphragm (the "core canister"). Outline a progressive loading strategy that addresses the DRA and allows a return to lifting without worsening the prolapse.
+
+13. Prosthetic Socket Troubleshooting in Hemodialysis
+A 55-year-old patient with a right transtibial amputation (due to diabetic neuropathy and peripheral arterial disease) is in the early prosthetic gait training phase. They complain of sharp anterior distal tibial pain and severe patellar tendon pressure when walking. You observe reactive hyperemia on the distal stump upon socket removal. Furthermore, their stump volume fluctuates significantly throughout the day due to concurrent hemodialysis treatments. How do you troubleshoot the socket fit, prosthetic alignment (e.g., inset/outset of the foot, dorsiflexion angle), and ply-sock management to resolve the skin breakdown while safely accommodating the massive fluid shifts?
+
+Sports & Psychosocial
+14. Psychological Readiness in ACL Return to Play
+A 19-year-old female collegiate soccer player is 9 months post-ACL reconstruction (bone-patellar tendon-bone autograft). Her limb symmetry index (LSI) is 95% on single-leg hop testing, and her isokinetic quadriceps strength is 90% of the uninvolved limb. However, she scores extremely poorly on the ACL-RSI (Return to Sport After Injury) scale, demonstrating high kinesiophobia and altering her cutting mechanics (stiff knee landing) during unscripted drills. Design a late-stage rehabilitation strategy that integrates motor learning principles (specifically external focus of attention constraints) with graded exposure therapy to bridge the gap between her physical readiness and psychological fear of reinjury.
+
+15. Central Sensitization in Chronic Pain
+A 38-year-old female with a 5-year history of fibromyalgia and chronic, non-specific low back pain exhibits severe central sensitization, hyperalgesia, and allodynia. Standard manual therapy and stretching exacerbate her pain, and she exhibits a severe "boom-bust" cycle with physical activity. Formulate a treatment plan that integrates Pain Neuroscience Education (PNE), graded motor exposure, and autonomic nervous system down-regulation. Crucially, detail how you will measure functional progress and establish goals when "pain reduction" is explicitly not the immediate metric for success.
