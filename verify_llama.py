@@ -1,6 +1,8 @@
 import os
 import warnings
 import yaml
+import queue
+from threading import Thread
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -9,7 +11,7 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 import torch
 from unsloth import FastLanguageModel
-from transformers import TextStreamer
+from transformers import TextIteratorStreamer
 
 # ==========================================
 # 1. Configuration
@@ -52,12 +54,6 @@ FastLanguageModel.for_inference(model)
 # For Vision models, Unsloth/Transformers may return a Processor.
 # For text-only models, this may simply be a Tokenizer.
 stream_tokenizer = getattr(processor, "tokenizer", processor)
-
-text_streamer = TextStreamer(
-    stream_tokenizer,
-    skip_prompt=True,
-    skip_special_tokens=True
-)
 
 if getattr(stream_tokenizer, "pad_token", None) is None:
     stream_tokenizer.pad_token = stream_tokenizer.eos_token
@@ -142,13 +138,6 @@ RESPONSE_RULE = (
 def make_text_message(role, text):
     """
     Llama 3.2 Vision requires content to be a list of typed blocks.
-    Correct format:
-    {
-        "role": "user",
-        "content": [
-            {"type": "text", "text": "..."}
-        ]
-    }
     """
     return {
         "role": role,
@@ -271,7 +260,6 @@ def validate_vlm_messages(messages):
 def trim_conversation_history(history, keep_last_turns=KEEP_LAST_TURNS):
     """
     Keeps the last N user/assistant turns.
-
     We do not store system messages for Llama 3.2 Vision.
     The instruction is injected into the current user prompt each turn.
     """
@@ -389,13 +377,194 @@ def get_attention_mask(inputs):
 
 
 # ==========================================
-# 5. Conversation State
+# 5. Streaming Helpers
+# ==========================================
+
+def normalize_assistant_response(text):
+    """
+    Cleans accidental role/header text before <think>.
+    Keeps the actual model response starting from <think>.
+    """
+    text = text.strip()
+
+    think_start = text.find("<think>")
+
+    if think_start != -1:
+        text = text[think_start:]
+
+    return text.strip()
+
+
+def run_generation_in_thread(model, generate_kwargs, error_queue):
+    """
+    Runs model.generate in a background thread.
+
+    This allows TextIteratorStreamer to yield chunks while the model
+    is still generating.
+    """
+    streamer = generate_kwargs.get("streamer")
+
+    try:
+        with torch.inference_mode():
+            model.generate(**generate_kwargs)
+
+    except Exception as exc:
+        error_queue.put(exc)
+
+        # Prevent the main streamer loop from hanging if generation crashes.
+        try:
+            if streamer is not None:
+                streamer.end()
+        except Exception:
+            pass
+
+
+def stream_generate_and_collect(model, stream_tokenizer, generate_kwargs):
+    """
+    Streams output in two stages:
+
+    1. Assistant thinking:
+       Shows only text inside <think>...</think>.
+
+    2. Assistant response:
+       Shows only final HTML after </think>.
+
+    Returns full generated text for history validation.
+    """
+    generate_kwargs = dict(generate_kwargs)
+
+    streamer = TextIteratorStreamer(
+        stream_tokenizer,
+        skip_prompt=True,
+        skip_special_tokens=True,
+        timeout=1.0
+    )
+
+    generate_kwargs["streamer"] = streamer
+
+    error_queue = queue.Queue()
+
+    generation_thread = Thread(
+        target=run_generation_in_thread,
+        args=(model, generate_kwargs, error_queue),
+        daemon=True
+    )
+
+    raw_output = ""
+
+    displayed_think_len = 0
+    displayed_final_len = 0
+
+    thinking_started = False
+    final_started = False
+
+    print("\nAssistant thinking: ", end="", flush=True)
+
+    generation_thread.start()
+
+    while True:
+        try:
+            new_text = next(streamer)
+
+        except StopIteration:
+            break
+
+        except queue.Empty:
+            if not generation_thread.is_alive():
+                break
+            continue
+
+        if not new_text:
+            continue
+
+        raw_output += new_text
+
+        visible_buffer = raw_output.lstrip()
+
+        think_start = visible_buffer.find("<think>")
+
+        # Wait until the model actually starts the <think> block.
+        # This avoids printing accidental role labels or whitespace.
+        if think_start == -1:
+            continue
+
+        thinking_started = True
+
+        think_content_start = think_start + len("<think>")
+        think_end = visible_buffer.find("</think>", think_content_start)
+
+        # Stage 1: still inside <think>.
+        if think_end == -1 and not final_started:
+            think_content = visible_buffer[think_content_start:]
+            new_think_text = think_content[displayed_think_len:]
+
+            if new_think_text:
+                print(new_think_text, end="", flush=True)
+                displayed_think_len = len(think_content)
+
+            continue
+
+        # Stage 1 ending and Stage 2 starting.
+        if think_end != -1 and not final_started:
+            think_content = visible_buffer[think_content_start:think_end]
+            new_think_text = think_content[displayed_think_len:]
+
+            if new_think_text:
+                print(new_think_text, end="", flush=True)
+
+            final_started = True
+
+            print("\n\nAssistant response: ", end="", flush=True)
+
+            final_content_start = think_end + len("</think>")
+            final_content = visible_buffer[final_content_start:]
+
+            final_to_display = final_content.lstrip()
+
+            if final_to_display:
+                print(final_to_display, end="", flush=True)
+
+            displayed_final_len = len(final_content)
+
+            continue
+
+        # Stage 2: stream final answer only.
+        if final_started:
+            final_content_start = think_end + len("</think>")
+            final_content = visible_buffer[final_content_start:]
+
+            new_final_text = final_content[displayed_final_len:]
+
+            if new_final_text:
+                print(new_final_text, end="", flush=True)
+                displayed_final_len = len(final_content)
+
+    generation_thread.join()
+
+    if not error_queue.empty():
+        raise error_queue.get()
+
+    if not thinking_started:
+        print("\n\n[Debug: Model did not generate <think>. Raw output below.]\n")
+        print(raw_output, end="", flush=True)
+
+    elif not final_started:
+        print("\n\n[Debug: Model did not close </think>. Raw output below.]\n")
+        print(raw_output, end="", flush=True)
+
+    print()
+
+    return normalize_assistant_response(raw_output)
+
+
+# ==========================================
+# 6. Conversation State
 # ==========================================
 
 conversation_history = []
 
 # ==========================================
-# 6. Interactive Terminal Loop
+# 7. Interactive Terminal Loop
 # ==========================================
 
 print("\n" + "=" * 50)
@@ -471,11 +640,8 @@ while True:
     input_ids = get_input_ids(inputs)
     attention_mask = get_attention_mask(inputs)
 
-    print("\nAssistant response: ", end="", flush=True)
-
     generate_kwargs = {
         "input_ids": input_ids,
-        "streamer": text_streamer,
         "max_new_tokens": MAX_NEW_TOKENS,
         "pad_token_id": pad_token_id,
         "eos_token_id": eos_token_id,
@@ -487,17 +653,11 @@ while True:
     if attention_mask is not None:
         generate_kwargs["attention_mask"] = attention_mask
 
-    with torch.inference_mode():
-        outputs = model.generate(**generate_kwargs)
-
-    print()
-
-    generated_ids = outputs[0][input_ids.shape[-1]:]
-
-    assistant_response = stream_tokenizer.decode(
-        generated_ids,
-        skip_special_tokens=True
-    ).strip()
+    assistant_response = stream_generate_and_collect(
+        model=model,
+        stream_tokenizer=stream_tokenizer,
+        generate_kwargs=generate_kwargs
+    )
 
     # Save current patient query into history.
     conversation_history.append(
